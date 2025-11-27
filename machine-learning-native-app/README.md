@@ -14,12 +14,20 @@ This example demonstrates how to build an enterprise-grade Machine Learning Nati
 # Clone and navigate to this example
 cd machine-learning-native-app
 
-# Deploy the app using Snowflake CLI
+# 1. Create sample data (required for testing)
+snow sql -f prepare/provider_data.sql
+
+# 2. Deploy the app using Snowflake CLI
 snow app run
 
-# Test ML procedures in consumer account
-CALL ML_TRAINER('LINEAR_REGRESSION', 'customer_data', 'customer_model');
-CALL ML_PREDICTOR('customer_model', 'new_customers');
+# 3. Bind references for environment-agnostic deployment
+snow sql -q "ALTER APPLICATION machine_learning_app ADD REFERENCE consumer_database DATABASE ML_DEMO_DB;"
+snow sql -q "ALTER APPLICATION machine_learning_app ADD REFERENCE consumer_warehouse WAREHOUSE ML_DEMO_WH;"
+
+# 4. Test ML procedures with sample data
+snow sql -q "CALL machine_learning_app.core.ML_TRAINER('LINEAR_REGRESSION', 'SAMPLE_DATA.CUSTOMER_DATA', 'customer_clv_model');"
+snow sql -q "CALL machine_learning_app.core.ML_PREDICTOR('customer_clv_model', 'SAMPLE_DATA.NEW_CUSTOMER_DATA');"
+snow sql -q "CALL machine_learning_app.core.DATA_TRANSFORMER('SAMPLE_DATA.CUSTOMER_DATA');"
 ```
 
 ## 📋 Prerequisites

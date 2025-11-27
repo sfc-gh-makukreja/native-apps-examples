@@ -7,10 +7,6 @@ CREATE APPLICATION ROLE IF NOT EXISTS app_public;
 CREATE APPLICATION ROLE IF NOT EXISTS app_user;
 CREATE APPLICATION ROLE IF NOT EXISTS app_admin;
 
--- Grant basic privileges
-GRANT USAGE ON SCHEMA PUBLIC TO APPLICATION ROLE app_public;
-GRANT USAGE ON SCHEMA PUBLIC TO APPLICATION ROLE app_user;
-
 -- Create versioned schemas following official patterns
 CREATE OR ALTER VERSIONED SCHEMA core;
 CREATE OR ALTER VERSIONED SCHEMA internal;
@@ -56,17 +52,17 @@ CREATE TABLE IF NOT EXISTS config.REFERENCES (
 -- This approach keeps procedures in separate files for IP protection
 
 -- Public procedures (visible to consumers) - loaded from stage
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/procedures/ml_trainer.sql';
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/procedures/ml_predictor.sql';
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/procedures/data_transformer.sql';
+EXECUTE IMMEDIATE FROM 'procedures/ml_trainer.sql';
+EXECUTE IMMEDIATE FROM 'procedures/ml_predictor.sql';
+EXECUTE IMMEDIATE FROM 'procedures/data_transformer.sql';
 
 -- Internal procedures (app-only, hidden from consumers) - loaded from stage
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/internal_procedures/model_manager.sql';
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/internal_procedures/security_handler.sql';
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/internal_procedures/audit_logger.sql';
+EXECUTE IMMEDIATE FROM 'internal_procedures/model_manager.sql';
+EXECUTE IMMEDIATE FROM 'internal_procedures/security_handler.sql';
+EXECUTE IMMEDIATE FROM 'internal_procedures/audit_logger.sql';
 
 -- Functions - loaded from stage
-EXECUTE IMMEDIATE FROM '@app_src.stage/app/functions/ml_utilities.sql';
+EXECUTE IMMEDIATE FROM 'functions/ml_utilities.sql';
 
 -- Grant appropriate permissions to public procedures
 GRANT USAGE ON PROCEDURE core.ML_TRAINER(VARCHAR, VARCHAR, VARCHAR) TO APPLICATION ROLE app_public;

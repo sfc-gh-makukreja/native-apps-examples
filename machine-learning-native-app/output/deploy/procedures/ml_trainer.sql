@@ -1,0 +1,1 @@
+/Users/makukreja/projects/native-apps-examples/machine-learning-native-app/app/procedures/ml_trainer.sql

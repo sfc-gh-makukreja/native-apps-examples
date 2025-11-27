@@ -1,0 +1,15 @@
+# Snowflake CLI project definition file for Machine Learning Native App
+# This project demonstrates enterprise-grade ML workflows with advanced Native App features
+
+definition_version: 1
+native_app:
+  name: machine_learning_app
+  source_stage: app_src.stage
+  artifacts:
+    - src: app/*
+      dest: ./
+    - src: config/*
+      dest: config/
+  package:
+    scripts:
+      - prepare/provider_data.sql
